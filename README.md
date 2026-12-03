@@ -18,10 +18,12 @@
   <a href="https://instagram.com/zestymec"><img src="https://img.shields.io/badge/Instagram-0B1028?style=for-the-badge&logo=instagram&logoColor=A78BFA" alt="Muhammad Umer Aziz on Instagram" /></a>
 </p>
 
+<!-- Temporarily hidden profile cards; remove these comments to show them again.
 <p align="center">
   <a href="https://zestymec.netlify.app/"><img src="./assets/bento-1.svg" width="49%" alt="Software development work with Alkhidmat Foundation Pakistan and Bazaura.pk" /></a><a href="https://github.com/zestymec?tab=repositories"><img src="./assets/bento-2.svg" width="49%" alt="Full-stack web and mobile development technologies" /></a><br/>
   <a href="https://kaggle.com/zestymec"><img src="./assets/bento-3.svg" width="49%" alt="Python, backend and machine learning projects" /></a><a href="https://linkedin.com/in/zestymec"><img src="./assets/bento-4.svg" width="49%" alt="Contact Muhammad Umer Aziz for remote roles and collaboration" /></a>
 </p>
+-->
 
 <br/>
 
