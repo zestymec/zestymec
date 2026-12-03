@@ -36,7 +36,7 @@ if (token) {
   } catch {}
 }
 
-const colors = ["#38BDF8", "#A78BFA", "#F472B6", "#34D399", "#FBBF24"];
+const colors = ["#B4F03C", "#2DD4BF", "#38BDF8", "#A78BFA", "#FBBF24"];
 const tiles = [
   ["Public repos", profile.public_repos],
   ["Stars earned", stars],
@@ -46,19 +46,25 @@ const tiles = [
 ];
 const tile = ([label, val], i) => {
   const x = 40 + (i % 2) * 190, y = 90 + Math.floor(i / 2) * 78;
-  return `<g transform="translate(${x},${y})"><rect width="172" height="62" rx="12" fill="#0F1535" stroke="#2A2F6B"/><text x="16" y="30" class="v">${val}</text><text x="16" y="49" class="l">${label}</text></g>`;
+  return `<g transform="translate(${x},${y})"><rect width="172" height="62" rx="12" fill="#0B131E" stroke="#1E293B"/><rect width="172" height="2" rx="1" fill="${i % 2 === 0 ? "#B4F03C" : "#2DD4BF"}" opacity="0.55"/><text x="16" y="32" class="v">${val}</text><text x="16" y="50" class="l">${label}</text></g>`;
 };
 const bars = topLangs.map(([name, n], i) => {
   const pct = Math.round((n / langTotal) * 100), y = 100 + i * 48;
-  return `<g transform="translate(470,${y})"><text class="b">${name}</text><text x="310" text-anchor="end" class="l">${pct}%</text><rect y="10" width="310" height="10" rx="5" fill="#161B3D"/><rect y="10" width="${Math.max(8, 3.1 * pct)}" height="10" rx="5" fill="${colors[i]}"/></g>`;
+  const bw = Math.max(8, 3.1 * pct);
+  return `<g transform="translate(470,${y})"><text class="b">${name}</text><text x="310" text-anchor="end" class="l">${pct}%</text><rect y="10" width="310" height="10" rx="5" fill="#121C2C"/><rect y="10" width="${bw}" height="10" rx="5" fill="${colors[i]}"><animate attributeName="width" from="0" to="${bw}" dur="1.1s" fill="freeze"/></rect></g>`;
 }).join("");
+
+const gridLines = Array.from({ length: 28 }, (_, i) => `<line x1="${(i + 1) * 30}" y1="0" x2="${(i + 1) * 30}" y2="360" stroke="#121C2C" stroke-width="1"/>`).join("")
+  + Array.from({ length: 11 }, (_, i) => `<line x1="0" y1="${(i + 1) * 30}" x2="860" y2="${(i + 1) * 30}" stroke="#121C2C" stroke-width="1"/>`).join("");
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" width="860" height="360" role="img" aria-labelledby="t d">
 <title id="t">GitHub stats for ${profile.name || user}</title>
 <desc id="d">${profile.public_repos} public repositories, ${stars} stars, ${forks} forks, ${profile.followers} followers. Top languages: ${topLangs.map(([n]) => n).join(", ")}.</desc>
-<style>text{font-family:'Segoe UI',Ubuntu,Arial,sans-serif}.h{font-size:20px;font-weight:700;fill:#E2E8F0}.v{font-size:24px;font-weight:700;fill:#38BDF8}.l{font-size:12px;fill:#94A3B8}.b{font-size:13px;font-weight:600;fill:#E2E8F0}</style>
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070B22"/><stop offset="1" stop-color="#140B2E"/></linearGradient></defs>
-<rect width="860" height="360" rx="18" fill="url(#bg)" stroke="#2A2F6B"/>
+<style>text{font-family:'Segoe UI','Inter',Ubuntu,Arial,sans-serif}.h{font-size:20px;font-weight:700;fill:#F8FAFC}.v{font-size:24px;font-weight:700;fill:#B4F03C}.l{font-size:12px;fill:#94A3B8}.b{font-size:13px;font-weight:600;fill:#E2E8F0}</style>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070B12"/><stop offset="1" stop-color="#0B131E"/></linearGradient><linearGradient id="topBar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B4F03C"/><stop offset="1" stop-color="#2DD4BF"/></linearGradient></defs>
+<rect width="860" height="360" rx="18" fill="url(#bg)" stroke="#1E293B"/>
+<g opacity="0.8">${gridLines}</g>
+<rect x="40" y="24" width="780" height="2" rx="1" fill="url(#topBar)" opacity="0.6"/>
 <text x="40" y="56" class="h">GitHub stats</text><text x="470" y="56" class="h">Top languages</text>
 ${tiles.map(tile).join("")}${bars}
 </svg>`;

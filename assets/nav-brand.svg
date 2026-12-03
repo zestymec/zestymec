@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 186 56" width="186" height="56" role="img" aria-label="Muhammad Umer Aziz - zestymec">
+<defs>
+  <linearGradient id="limeGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#BEF264"/><stop offset="1" stop-color="#2DD4BF"/>
+  </linearGradient>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0E1726"/><stop offset="1" stop-color="#070B12"/>
+  </linearGradient>
+</defs>
+<style>
+  .ua{font:800 13px "Segoe UI","Inter",system-ui,sans-serif;fill:#070B12;text-anchor:middle}
+  .handle{font:700 14.5px "SFMono-Regular",Consolas,monospace;fill:#B4F03C}
+  .sub{font:500 10px "Segoe UI","Inter",system-ui,sans-serif;fill:#94A3B8}
+  .glow{animation:gl 2.8s ease-in-out infinite}
+  @keyframes gl{0%,100%{opacity:.55}50%{opacity:1}}
+</style>
+<rect x="2" y="2" width="182" height="52" rx="14" fill="url(#bg)" stroke="url(#limeGrad)" stroke-width="1.8"/>
+<rect class="glow" x="14" y="12" width="32" height="32" rx="9" fill="url(#limeGrad)"/>
+<text x="30" y="32.5" class="ua">UA</text>
+<text x="56" y="27" class="handle">@zestymec</text>
+<text x="56" y="41" class="sub">Lahore, PK · Dev</text>
+</svg>
