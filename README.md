@@ -40,7 +40,7 @@ I grew up speaking Urdu and Punjabi, I work in English, and I'm picking up Japan
 
 **Associate Front-End Developer (Contract), September 2026 to present**
 
-- **Gaza Orphan Care sponsorship page:** built and shipped it on the Next.js website with a banner, impact stats, success stories, image cards, blog section and FAQ, all driven by backend dashboard APIs, using CSS modules, responsive layouts and SEO-friendly slugs. [View the live page](https://alkhidmat.org/donations/appeals/gaza-emergency/orphan-care).
+- **Gaza Orphan Care sponsorship page:** built and shipped it on the Next.js website with a banner, impact stats, success stories, image cards, blog section and FAQ, all driven by backend dashboard APIs, using CSS modules, responsive layouts and SEO-friendly slugs.
 - **Gaza Winter Emergency 2026 appeal page:** built and launched it with a donation box, impact and need sections, image gallery, FAQ and API integration, and connected its package to the general donation flow.
 - **Procurement and Tenders section:** built a tabbed layout with type filters, dynamic tender detail pages with downloadable documents, and an Award Winners tab with a data table and pagination, fully responsive and API-driven.
 - **Sitemap and site structure:** created an HTML sitemap page with a programs section, added sitemap links in the footer, cleaned up the header and footer, and restructured page slugs for better SEO.
